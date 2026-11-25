@@ -1,0 +1,21 @@
+# Node
+node_modules/
+
+# Laravel
+FLIP PLAY API/vendor/
+FLIP PLAY API/.env
+FLIP PLAY API/.env.backup
+
+# Laravel cache
+FLIP PLAY API/storage/framework/cache/*
+FLIP PLAY API/storage/framework/sessions/*
+FLIP PLAY API/storage/framework/views/*
+FLIP PLAY API/bootstrap/cache/*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

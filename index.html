@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay</title>
+    <link rel="stylesheet" href="./src/output.css">
+</head>
+
+<body class="bg-white">
+
+    <!-- NAVIGASI -->
+    <header>
+        <nav class="flex items-center justify-between px-6 py-4 bg-white shadow-md">
+            <a href="#" class="text-2xl font-bold text-blue-600">
+                FlipPlay
+            </a>
+
+            <button
+                id="menuButton"
+                type="button"
+                aria-expanded="false"
+                aria-controls="navMenu"
+                class="md:hidden"
+            >
+                ☰ Menu
+            </button>
+
+            <div id="navMenu" class="hidden md:flex gap-6">
+                <a href="#hero" class="text-gray-700 hover:text-blue-600">Home</a>
+                <a href="#content" class="text-gray-700 hover:text-blue-600">Content</a>
+                <a href="#animeCatalog" class="text-gray-700 hover:text-blue-600">The Vibe Grid</a>
+                <a href="#contact" class="text-gray-700 hover:text-blue-600">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section id="hero" class="bg-blue-600 text-white px-6 py-20">
+            <div class="max-w-6xl mx-auto text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    Welcome to FlipPlay
+                </h1>
+
+                <p class="text-lg md:text-xl mb-8">
+                    Streaming anime, drama, dan membaca manga
+                    dalam satu platform.
+                </p>
+
+                <a
+                    href="#content"
+                    class="inline-block bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100"
+                >
+                    Explore Content
+                </a>
+            </div>
+        </section>
+
+        <!-- CONTENT MODUL 1 -->
+        <section id="content" class="px-6 py-16 bg-gray-50">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">
+                    Explore Our Content
+                </h2>
+
+                <p class="text-gray-600 text-center mb-10">
+                    Temukan berbagai hiburan favoritmu di FlipPlay.
+                </p>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <article class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold mb-3">Anime</h3>
+                        <p class="text-gray-600">
+                            Nikmati berbagai anime populer dan terbaru.
+                        </p>
+                    </article>
+
+                    <article class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold mb-3">Drama</h3>
+                        <p class="text-gray-600">
+                            Saksikan berbagai drama menarik dari berbagai negara.
+                        </p>
+                    </article>
+
+                    <article class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold mb-3">Manga &amp; Light Novel</h3>
+                        <p class="text-gray-600">
+                            Baca manga dan light novel favoritmu kapan saja.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- THE VIBE GRID DIMUAT DI SINI -->
+        <div id="vibeGridContainer"></div>
+
+        <!-- CONTACT -->
+        <section id="contact" class="px-6 py-16 bg-white">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">
+                    Contact Us
+                </h2>
+
+                <p class="text-gray-600 text-center mb-8">
+                    Punya pertanyaan atau masukan? Hubungi kami melalui form berikut.
+                </p>
+
+                <form id="contactForm" class="space-y-6">
+                    <div>
+                        <label for="name" class="block font-semibold mb-2">Nama</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            required
+                            placeholder="Masukkan nama kamu"
+                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="email" class="block font-semibold mb-2">Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            placeholder="nama@email.com"
+                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="message" class="block font-semibold mb-2">Pesan</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="5"
+                            required
+                            placeholder="Tulis pesan kamu..."
+                            class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                        ></textarea>
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700"
+                    >
+                        Kirim Pesan
+                    </button>
+
+                    <p id="formMessage" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white px-6 py-8">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="font-bold text-xl mb-2">FlipPlay</p>
+
+            <p class="text-gray-400 mb-4">
+                Streaming dan membaca dalam satu platform.
+            </p>
+
+            <p class="text-gray-500 text-sm">
+                &copy; 2026 FlipPlay. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>
