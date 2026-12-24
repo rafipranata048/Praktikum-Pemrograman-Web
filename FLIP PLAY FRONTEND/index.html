@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay | Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>FlipPlay</h2>
+
+        <nav>
+            <span id="userName">Pengguna</span>
+            <a href="#" id="logoutButton">Logout</a>
+        </nav>
+    </header>
+
+    <main class="home-container">
+        <h1>Selamat Datang di FlipPlay!</h1>
+        <p>Temukan berbagai konten menarik di sini.</p>
+
+        
+    <section id="creatorSection" hidden>
+        <h2>Creator Studio</h2>
+        <p>Kelola dan tambahkan konten FlipPlay.</p>
+
+        <form id="mediaForm">
+            <label for="title">Judul Konten</label>
+            <input type="text" id="title" required>
+
+            <label for="type">Tipe Media</label>
+            <input type="text" id="type" required>
+
+            <label for="genre">Genre</label>
+            <input type="text" id="genre" required>
+
+            <label for="thumbnail">Thumbnail</label>
+            <input
+                type="file"
+                id="thumbnail"
+                accept="image/jpeg,image/png,image/webp"
+            >
+
+            <button type="submit" id="mediaButton">
+                Tambahkan Konten
+            </button>
+
+            <p id="mediaMessage"></p>
+        </form>
+
+<hr>
+
+<h3>Edit Konten</h3>
+<p>Pilih konten dari daftar media untuk mengubah datanya.</p>
+
+<form id="editMediaForm" hidden>
+    <input type="hidden" id="editMediaId">
+
+    <label for="editTitle">Judul Konten</label>
+    <input type="text" id="editTitle" required>
+
+    <label for="editType">Tipe Media</label>
+    <input type="text" id="editType" required>
+
+    <label for="editGenre">Genre</label>
+    <input type="text" id="editGenre" required>
+
+    <label for="editThumbnail">Thumbnail Baru (Opsional)</label>
+    <input
+        type="file"
+        id="editThumbnail"
+        accept="image/jpeg,image/png,image/webp"
+    >
+
+    <button type="submit" id="editMediaButton">
+        Simpan Perubahan
+    </button>
+
+    <button type="button" id="cancelEditButton">
+        Batal
+    </button>
+
+    <p id="editMediaMessage"></p>
+</form>
+
+    </section>
+
+
+        <h2>Daftar Konten</h2>
+
+        <section id="mediaList">
+            <p>Memuat konten...</p>
+        </section>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

@@ -25,6 +25,7 @@ class UpdateMediaRequest extends FormRequest
             ],
             'type' => 'required|string|max:100',
             'genre' => 'required|string|max:100',
+            'thumbnail' => 'sometimes|nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];
     }
 }

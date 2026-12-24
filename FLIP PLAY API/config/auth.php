@@ -42,6 +42,11 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        'api' => [
+        'driver' => 'jwt',
+        'provider' => 'pengguna',
+        ],
     ],
 
     /*
@@ -66,6 +71,17 @@ return [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
         ],
+
+        'pengguna' => [
+        'driver' => 'eloquent',
+        'model' => App\Models\Pengguna::class,
+        ],
+
+        'api' => [
+        'driver' => 'jwt',
+        'provider' => 'pengguna',
+        ],
+
 
         // 'users' => [
         //     'driver' => 'database',

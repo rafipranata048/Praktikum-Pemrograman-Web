@@ -13,6 +13,7 @@ class Media extends Model
         'title',
         'type',
         'genre',
+        'thumbnail'
     ];
 
     public function pengguna(): BelongsToMany

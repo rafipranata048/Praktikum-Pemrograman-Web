@@ -12,6 +12,9 @@ FLIP PLAY API/storage/framework/sessions/*
 FLIP PLAY API/storage/framework/views/*
 FLIP PLAY API/bootstrap/cache/*
 
+# Frontend
+FLIP PLAY FRONTEND/.env
+
 # IDE
 .vscode/
 .idea/

@@ -7,10 +7,11 @@ use App\Models\Media;
 use App\Http\Resources\PenggunaResource;
 use App\Http\Resources\MediaResource;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class PenggunaController extends Controller
 {
-    // Menampilkan seluruh pengguna
+
     public function index()
     {
         $pengguna = Pengguna::all();
@@ -18,7 +19,25 @@ class PenggunaController extends Controller
         return PenggunaResource::collection($pengguna);
     }
 
-    // Menambahkan media ke koleksi pengguna
+    public function store(Request $request): JsonResponse
+    {
+    $validated = $request->validate([
+        'nama' => 'required|string',
+        'email' => 'required|email|unique:pengguna,email',
+        'password' => 'required|string|min:8',
+    ]);
+
+    $validated['password'] = bcrypt($validated['password']);
+
+    $pengguna = Pengguna::create($validated);
+
+    return response()->json([
+        'message' => 'Pengguna berhasil ditambahkan.',
+        'data' => new PenggunaResource($pengguna)
+    ], 201);
+    }
+
+
     public function tambahKoleksi($id, $mediaId): JsonResponse
     {
         $pengguna = Pengguna::findOrFail($id);
@@ -37,7 +56,7 @@ class PenggunaController extends Controller
         ], 201);
     }
 
-    // Menampilkan koleksi media pengguna
+
     public function koleksi($id)
     {
         $pengguna = Pengguna::with('media')->findOrFail($id);
@@ -45,7 +64,17 @@ class PenggunaController extends Controller
         return new PenggunaResource($pengguna);
     }
 
-    // Menghapus media dari koleksi pengguna
+    public function destroy($id): JsonResponse
+    {
+    $pengguna = Pengguna::findOrFail($id);
+
+    $pengguna->delete();
+
+    return response()->json([
+        'message' => 'Pengguna berhasil dihapus.'
+    ], 200);
+    }
+
     public function hapusKoleksi($id, $mediaId): JsonResponse
     {
         $pengguna = Pengguna::findOrFail($id);

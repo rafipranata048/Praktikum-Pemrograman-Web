@@ -2,23 +2,35 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Tymon\JWTAuth\Contracts\JWTSubject;
 
-
-class Pengguna extends Model
+class Pengguna extends Authenticatable implements JWTSubject
 {
     protected $table = 'pengguna';
 
     protected $fillable = [
         'nama',
         'email',
-        'password',
+        'password'
     ];
 
     protected $hidden = [
-        'password',
+        'password'
     ];
+
+
+    public function getJWTIdentifier()
+    {
+        return $this->getKey();
+    }
+
+
+    public function getJWTCustomClaims(): array
+    {
+        return [];
+    }
 
     public function media(): BelongsToMany
     {
