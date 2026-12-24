@@ -76,8 +76,8 @@ Pastikan alamat API sesuai dengan alamat server backend Laravel.
 Aplikasi menyediakan dua jenis akun untuk pengujian:
 
 ### User
-- Email: [email akun user]
-- Password: [password akun user]
+- Email: bobi@gmail.com
+- Password: 12345678
 - Role: user
 
 ### Creator

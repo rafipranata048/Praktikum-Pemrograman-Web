@@ -1,26 +1,197 @@
+
 import { apiFetch } from "./api.js";
 
+// =============================
+// ELEMENT
+// =============================
 
 const userName = document.getElementById("userName");
 const creatorSection = document.getElementById("creatorSection");
 const logoutButton = document.getElementById("logoutButton");
+const editModal = document.getElementById("editModal");
 
+// =============================
+// VALIDATION HELPER
+// =============================
+
+function clearValidationErrors(fields) {
+    fields.forEach(({ inputId, errorId }) => {
+        const inputElement = document.getElementById(inputId);
+        const errorElement = document.getElementById(errorId);
+
+        if (inputElement) {
+            inputElement.classList.remove("input-error");
+        }
+
+        if (errorElement) {
+            errorElement.textContent = "";
+        }
+    });
+}
+
+function showValidationErrors(errors, fields) {
+    fields.forEach(({ name, inputId, errorId }) => {
+        const inputElement = document.getElementById(inputId);
+        const errorElement = document.getElementById(errorId);
+        const messages = errors[name];
+
+        if (errorElement) {
+            errorElement.textContent = messages
+                ? messages.join(", ")
+                : "";
+        }
+
+        if (inputElement) {
+            inputElement.classList.toggle(
+                "input-error",
+                !!messages
+            );
+        }
+    });
+}
+
+const addFields = [
+    {
+        name: "title",
+        inputId: "title",
+        errorId: "titleError"
+    },
+    {
+        name: "type",
+        inputId: "type",
+        errorId: "typeError"
+    },
+    {
+        name: "genre",
+        inputId: "genre",
+        errorId: "genreError"
+    },
+    {
+        name: "thumbnail",
+        inputId: "thumbnail",
+        errorId: "thumbnailError"
+    }
+];
+
+const editFields = [
+    {
+        name: "title",
+        inputId: "editTitle",
+        errorId: "editTitleError"
+    },
+    {
+        name: "type",
+        inputId: "editType",
+        errorId: "editTypeError"
+    },
+    {
+        name: "genre",
+        inputId: "editGenre",
+        errorId: "editGenreError"
+    },
+    {
+        name: "thumbnail",
+        inputId: "editThumbnail",
+        errorId: "editThumbnailError"
+    }
+];
+
+// =============================
+// TOAST NOTIFICATION
+// =============================
+
+const toastContainer = document.getElementById("toastContainer");
+
+function showToast(message, type = "success") {
+    const toast = document.createElement("div");
+
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+
+    toastContainer.appendChild(toast);
+
+    setTimeout(() => {
+        toast.classList.add("hide");
+
+        setTimeout(() => {
+            toast.remove();
+        }, 300);
+    }, 3000);
+}
+
+// =============================
+// CONFIRMATION MODAL
+// =============================
+
+const confirmModal = document.getElementById("confirmModal");
+const confirmTitle = document.getElementById("confirmTitle");
+const confirmMessage = document.getElementById("confirmMessage");
+
+const cancelConfirmButton = document.getElementById("cancelConfirmButton");
+const acceptConfirmButton = document.getElementById("acceptConfirmButton");
+
+let confirmCallback = null;
+
+function showConfirm(title, message, callback) {
+    confirmTitle.textContent = title;
+    confirmMessage.textContent = message;
+
+    confirmCallback = callback;
+
+    confirmModal.hidden = false;
+}
+
+function closeConfirm() {
+    confirmModal.hidden = true;
+    confirmCallback = null;
+}
+
+cancelConfirmButton.addEventListener("click", closeConfirm);
+
+acceptConfirmButton.addEventListener("click", () => {
+    const callback = confirmCallback;
+
+    closeConfirm();
+
+    if (callback) {
+        callback();
+    }
+});
+
+confirmModal.addEventListener("click", (event) => {
+    if (event.target === confirmModal) {
+        closeConfirm();
+    }
+});
+
+// =============================
+// AUTHENTICATION
+// =============================
 
 const token = localStorage.getItem("flipplay_token");
 
 if (!token) {
-    alert("Silakan login terlebih dahulu.");
     window.location.href = "login.html";
 }
 
 
 async function loadUser() {
+    const token = localStorage.getItem("flipplay_token");
+
+    // Periksa token sebelum meminta data pengguna
+    if (!token) {
+        localStorage.removeItem("flipplay_role");
+        localStorage.removeItem("flipplay_user");
+
+        window.location.href = "login.html";
+        return;
+    }
+
     try {
         const result = await apiFetch("/auth/me");
 
         const user = result.user;
 
-        // Simpan informasi pengguna terbaru
         localStorage.setItem(
             "flipplay_user",
             JSON.stringify(user)
@@ -31,10 +202,8 @@ async function loadUser() {
             user.role
         );
 
-        
         userName.textContent = user.nama;
 
-        
         if (user.role === "creator") {
             creatorSection.hidden = false;
         }
@@ -45,47 +214,56 @@ async function loadUser() {
             localStorage.removeItem("flipplay_role");
             localStorage.removeItem("flipplay_user");
 
-            alert("Sesi berakhir. Silakan login kembali.");
             window.location.href = "login.html";
         } else {
-            alert(error.message);
+            showToast(error.message, "error");
         }
     }
 }
 
 
-logoutButton.addEventListener("click", async (event) => {
+// =============================
+// LOGOUT
+// =============================
+
+logoutButton.addEventListener("click", (event) => {
     event.preventDefault();
 
-    const confirmation = confirm(
-        "Apakah kamu yakin ingin logout?"
+    showConfirm(
+        "Konfirmasi Logout",
+        "Apakah kamu yakin ingin keluar dari akun FlipPlay?",
+        async () => {
+            try {
+                await apiFetch("/auth/logout", {
+                    method: "POST"
+                });
+
+            } catch (error) {
+                console.error("Logout API:", error.message);
+
+            } finally {
+                localStorage.removeItem("flipplay_token");
+                localStorage.removeItem("flipplay_role");
+                localStorage.removeItem("flipplay_user");
+
+                window.location.href = "login.html";
+            }
+        }
     );
-
-    if (!confirmation) return;
-
-    try {
-        await apiFetch("/auth/logout", {
-            method: "POST"
-        });
-    } catch (error) {
-        console.error("Logout API:", error.message);
-    } finally {
-        localStorage.removeItem("flipplay_token");
-        localStorage.removeItem("flipplay_role");
-        localStorage.removeItem("flipplay_user");
-
-        window.location.href = "login.html";
-    }
 });
 
+// =============================
+// LOAD USER
+// =============================
 
-if (token) {
-    loadUser();
-}
+loadUser();
 
+
+// =============================
+// LOAD MEDIA
+// =============================
 
 const mediaList = document.getElementById("mediaList");
-
 
 async function loadMedia() {
     mediaList.innerHTML = "<p>Memuat konten...</p>";
@@ -95,7 +273,6 @@ async function loadMedia() {
             auth: false
         });
 
-        
         const media = result.data || [];
 
         if (media.length === 0) {
@@ -113,7 +290,6 @@ async function loadMedia() {
                 ? `<img src="${item.thumbnail}" alt="${item.title}">`
                 : "";
 
-            
             card.innerHTML = `
                 ${image}
                 <h3></h3>
@@ -124,13 +300,13 @@ async function loadMedia() {
             `;
 
             card.querySelector("h3").textContent = item.title;
+
             card.querySelector(".media-type").textContent =
                 `Tipe: ${item.type}`;
+
             card.querySelector(".media-genre").textContent =
                 `Genre: ${item.genre}`;
 
-            // Tombol edit hanya ditampilkan untuk creator
-            
             if (localStorage.getItem("flipplay_role") === "creator") {
 
                 card.querySelector(".edit-button").addEventListener("click", () => {
@@ -146,8 +322,6 @@ async function loadMedia() {
                 card.querySelector(".delete-button").remove();
             }
 
-
-
             mediaList.appendChild(card);
         });
 
@@ -156,8 +330,11 @@ async function loadMedia() {
     }
 }
 
-
 loadMedia();
+
+// =============================
+// ADD MEDIA
+// =============================
 
 const mediaForm = document.getElementById("mediaForm");
 
@@ -167,6 +344,8 @@ if (mediaForm) {
 
         const button = document.getElementById("mediaButton");
         const message = document.getElementById("mediaMessage");
+
+        clearValidationErrors(addFields);
 
         const formData = new FormData();
 
@@ -196,28 +375,25 @@ if (mediaForm) {
         message.textContent = "";
 
         try {
-            const result = await apiFetch("/creator/media", {
+            await apiFetch("/creator/media", {
                 method: "POST",
                 body: formData
             });
 
-            alert("Media berhasil ditambahkan!");
+            showToast("Media berhasil ditambahkan!", "success");
 
             mediaForm.reset();
+            clearValidationErrors(addFields);
 
-            
             await loadMedia();
 
         } catch (error) {
             if (error.status === 422 && error.data?.errors) {
-                const errors = Object.values(error.data.errors)
-                    .flat()
-                    .join("\n");
-
-                message.textContent = errors;
+                showValidationErrors(error.data.errors, addFields);
             } else {
                 message.textContent = error.message;
             }
+
         } finally {
             button.disabled = false;
             button.textContent = "Tambahkan Konten";
@@ -225,9 +401,14 @@ if (mediaForm) {
     });
 }
 
+// =============================
+// OPEN EDIT FORM
+// =============================
 
 function openEditForm(item) {
     const editForm = document.getElementById("editMediaForm");
+
+    clearValidationErrors(editFields);
 
     document.getElementById("editMediaId").value = item.id;
     document.getElementById("editTitle").value = item.title;
@@ -238,13 +419,12 @@ function openEditForm(item) {
     document.getElementById("editMediaMessage").textContent = "";
 
     editForm.hidden = false;
-
-    editForm.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
+    editModal.hidden = false;
 }
 
+// =============================
+// EDIT MEDIA
+// =============================
 
 const editMediaForm = document.getElementById("editMediaForm");
 
@@ -256,6 +436,8 @@ if (editMediaForm) {
         const message = document.getElementById("editMediaMessage");
 
         const id = document.getElementById("editMediaId").value;
+
+        clearValidationErrors(editFields);
 
         const formData = new FormData();
 
@@ -293,21 +475,23 @@ if (editMediaForm) {
                 body: formData
             });
 
-            alert("Media berhasil diperbarui!");
+            showToast("Media berhasil diperbarui!", "success");
 
             editMediaForm.reset();
+            clearValidationErrors(editFields);
+
             editMediaForm.hidden = true;
+            editModal.hidden = true;
 
             await loadMedia();
 
         } catch (error) {
             if (error.status === 422 && error.data?.errors) {
-                message.textContent = Object.values(error.data.errors)
-                    .flat()
-                    .join("\n");
+                showValidationErrors(error.data.errors, editFields);
             } else {
                 message.textContent = error.message;
             }
+
         } finally {
             button.disabled = false;
             button.textContent = "Simpan Perubahan";
@@ -315,32 +499,61 @@ if (editMediaForm) {
     });
 }
 
-// Tombol batal
+// =============================
+// CANCEL EDIT
+// =============================
+
 document.getElementById("cancelEditButton")
     ?.addEventListener("click", () => {
         editMediaForm.reset();
+        clearValidationErrors(editFields);
+
+        document.getElementById("editMediaMessage").textContent = "";
+
         editMediaForm.hidden = true;
+        editModal.hidden = true;
     });
 
+// =============================
+// CLOSE EDIT MODAL
+// =============================
+
+editModal.addEventListener("click", (event) => {
+    if (event.target === editModal) {
+        editMediaForm.reset();
+        clearValidationErrors(editFields);
+
+        document.getElementById("editMediaMessage").textContent = "";
+
+        editMediaForm.hidden = true;
+        editModal.hidden = true;
+    }
+});
+
+// =============================
+// DELETE MEDIA
+// =============================
 
 async function deleteMedia(id) {
-    const confirmation = confirm(
-        "Apakah kamu yakin ingin menghapus konten ini?"
+    showConfirm(
+        "Hapus Konten?",
+        "Konten yang dihapus tidak dapat dikembalikan. Apakah kamu yakin?",
+        async () => {
+            try {
+                await apiFetch(`/creator/media/${id}`, {
+                    method: "DELETE"
+                });
+
+                showToast("Media berhasil dihapus!", "success");
+
+                await loadMedia();
+
+            } catch (error) {
+                showToast(
+                    `Gagal menghapus media: ${error.message}`,
+                    "error"
+                );
+            }
+        }
     );
-
-    if (!confirmation) return;
-
-    try {
-        await apiFetch(`/creator/media/${id}`, {
-            method: "DELETE"
-        });
-
-        alert("Media berhasil dihapus!");
-
-        // Perbarui daftar media
-        await loadMedia();
-
-    } catch (error) {
-        alert(`Gagal menghapus media: ${error.message}`);
-    }
 }

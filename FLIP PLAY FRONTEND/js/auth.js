@@ -1,8 +1,22 @@
 import { apiFetch } from "./api.js";
 
-// ==============================
-// REGISTER
-// ==============================
+const toastContainer = document.getElementById("toastContainer");
+
+function showToast(message, type = "success") {
+    const toast = document.createElement("div");
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+
+    toastContainer.appendChild(toast);
+
+    setTimeout(() => {
+        toast.classList.add("hide");
+
+        setTimeout(() => {
+            toast.remove();
+        }, 300);
+    }, 3000);
+}
 
 const registerForm = document.getElementById("registerForm");
 
@@ -36,8 +50,11 @@ if (registerForm) {
                 })
             });
 
-            alert(result.message);
+            showToast(result.message, "success");
+
+            setTimeout(() => {
             window.location.href = "login.html";
+            }, 1000);
 
         } catch (error) {
             if (error.status === 422 && error.data?.errors) {
@@ -102,9 +119,11 @@ if (loginForm) {
                 JSON.stringify(result.user)
             );
 
-            alert(result.message);
+           showToast(result.message, "success");
 
-            window.location.href = "index.html";
+            setTimeout(() => {
+                window.location.href = "index.html";
+            }, 1000);
 
         } catch (error) {
             message.textContent = error.message;

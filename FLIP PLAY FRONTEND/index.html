@@ -1,100 +1,288 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FlipPlay | Home</title>
+    <meta name="theme-color" content="#090b14">
+    <title>FlipPlay | Discover Your Next Favorite</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+    <!-- Navbar -->
     <header class="navbar">
-        <h2>FlipPlay</h2>
+        <a href="index.html" class="brand">
+            <span class="brand-icon">F</span>
+            <span>Flip<span class="brand-accent">Play</span></span>
+        </a>
 
-        <nav>
-            <span id="userName">Pengguna</span>
-            <a href="#" id="logoutButton">Logout</a>
+        <nav class="navbar-menu">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#mediaSection" class="nav-link">Explore</a>
+            <span id="userName" class="user-name">Pengguna</span>
+            <a href="#" id="logoutButton" class="logout-button">Logout</a>
         </nav>
     </header>
 
-    <main class="home-container">
-        <h1>Selamat Datang di FlipPlay!</h1>
-        <p>Temukan berbagai konten menarik di sini.</p>
 
-        
-    <section id="creatorSection" hidden>
-        <h2>Creator Studio</h2>
-        <p>Kelola dan tambahkan konten FlipPlay.</p>
+    <main class="home-container" id="home">
 
-        <form id="mediaForm">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <span class="hero-label">YOUR ENTERTAINMENT SPACE</span>
+
+                <h1>
+                    Discover a world<br>
+                    of <span>infinite stories.</span>
+                </h1>
+
+                <p>
+                    Temukan berbagai film dan konten menarik
+                    dalam satu tempat. Pilih ceritamu, nikmati duniamu.
+                </p>
+
+                <a href="#mediaSection" class="hero-button">
+                    Explore Collection <span>→</span>
+                </a>
+            </div>
+
+            <div class="hero-decoration">
+                <div class="hero-glow"></div>
+                <div class="hero-card hero-card-one">FLIPPLAY</div>
+                <div class="hero-card hero-card-two"></div>
+                <div class="hero-card hero-card-three"></div>
+            </div>
+        </section>
+
+
+        <!-- Creator Studio -->
+        <section id="creatorSection" class="creator-section" hidden>
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">CONTENT MANAGEMENT</span>
+                    <h2>Creator Studio</h2>
+                    <p>Kelola koleksi konten FlipPlay.</p>
+                </div>
+            </div>
+
+           
+<!-- Add Media Form -->
+<div class="creator-panel">
+    <h3>Tambah Konten Baru</h3>
+
+    <form id="mediaForm" class="media-form" novalidate>
+
+        <div class="form-group">
             <label for="title">Judul Konten</label>
-            <input type="text" id="title" required>
+            <input
+                type="text"
+                id="title"
+                placeholder="Masukkan judul konten"
+                required
+            >
+            <small id="titleError" class="field-error"></small>
+        </div>
 
+        <div class="form-group">
             <label for="type">Tipe Media</label>
-            <input type="text" id="type" required>
+            <input
+                type="text"
+                id="type"
+                placeholder="Contoh: Film, Series"
+                required
+            >
+            <small id="typeError" class="field-error"></small>
+        </div>
 
+        <div class="form-group">
             <label for="genre">Genre</label>
-            <input type="text" id="genre" required>
+            <input
+                type="text"
+                id="genre"
+                placeholder="Contoh: Action, Drama"
+                required
+            >
+            <small id="genreError" class="field-error"></small>
+        </div>  
 
+        <div class="form-group">
             <label for="thumbnail">Thumbnail</label>
             <input
                 type="file"
                 id="thumbnail"
                 accept="image/jpeg,image/png,image/webp"
             >
+            <small id="thumbnailError" class="field-error"></small>
+        </div>
 
-            <button type="submit" id="mediaButton">
-                Tambahkan Konten
-            </button>
+        <button
+            type="submit"
+            id="mediaButton"
+            class="primary-button"
+        >
+            Tambahkan Konten
+        </button>
 
-            <p id="mediaMessage"></p>
-        </form>
+        <p id="mediaMessage" class="form-message"></p>
 
-<hr>
-
-<h3>Edit Konten</h3>
-<p>Pilih konten dari daftar media untuk mengubah datanya.</p>
-
-<form id="editMediaForm" hidden>
-    <input type="hidden" id="editMediaId">
-
-    <label for="editTitle">Judul Konten</label>
-    <input type="text" id="editTitle" required>
-
-    <label for="editType">Tipe Media</label>
-    <input type="text" id="editType" required>
-
-    <label for="editGenre">Genre</label>
-    <input type="text" id="editGenre" required>
-
-    <label for="editThumbnail">Thumbnail Baru (Opsional)</label>
-    <input
-        type="file"
-        id="editThumbnail"
-        accept="image/jpeg,image/png,image/webp"
-    >
-
-    <button type="submit" id="editMediaButton">
-        Simpan Perubahan
-    </button>
-
-    <button type="button" id="cancelEditButton">
-        Batal
-    </button>
-
-    <p id="editMediaMessage"></p>
-</form>
-
-    </section>
+    </form>
+</div>
 
 
-        <h2>Daftar Konten</h2>
-
-        <section id="mediaList">
-            <p>Memuat konten...</p>
         </section>
+
+
+        <!-- Media Catalog -->
+        <section id="mediaSection" class="media-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">CURATED FOR YOU</span>
+                    <h2>Explore Collection</h2>
+                    <p>Temukan konten favoritmu.</p>
+                </div>
+            </div>
+
+            <section id="mediaList" class="media-list">
+                <p>Memuat konten...</p>
+            </section>
+
+        </section>
+
     </main>
 
+
+    <!-- Edit Media Modal -->
+    <div id="editModal" class="modal-overlay" hidden>
+
+        <div class="modal-box edit-modal-box">
+
+            <div class="edit-modal-header">
+                <div>
+                    <span class="section-label">CONTENT MANAGEMENT</span>
+                    <h3>Edit Konten</h3>
+                    <p>Perbarui informasi konten FlipPlay.</p>
+                </div>
+            </div>
+
+<form id="editMediaForm" class="media-form" hidden novalidate>
+
+    <input type="hidden" id="editMediaId">
+
+    <div class="form-group">
+        <label for="editTitle">Judul Konten</label>
+        <input type="text" id="editTitle" required>
+        <small id="editTitleError" class="field-error"></small>
+    </div>
+
+    <div class="form-group">
+        <label for="editType">Tipe Media</label>
+        <input type="text" id="editType" required>
+        <small id="editTypeError" class="field-error"></small>
+    </div>
+
+    <div class="form-group">
+        <label for="editGenre">Genre</label>
+        <input type="text" id="editGenre" required>
+        <small id="editGenreError" class="field-error"></small>
+    </div>
+
+    <div class="form-group">
+        <label for="editThumbnail">
+            Thumbnail Baru (Opsional)
+        </label>
+
+        <input
+            type="file"
+            id="editThumbnail"
+            accept="image/jpeg,image/png,image/webp"
+        >
+        <small id="editThumbnailError" class="field-error"></small>
+    </div>
+
+    <div class="form-actions">
+
+        <button
+            type="submit"
+            id="editMediaButton"
+            class="primary-button"
+        >
+            Simpan Perubahan
+        </button>
+
+        <button
+            type="button"
+            id="cancelEditButton"
+            class="secondary-button"
+        >
+            Batal
+        </button>
+
+    </div>
+
+    <p id="editMediaMessage" class="form-message"></p>
+
+</form>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- Toast Notification -->
+    <div id="toastContainer" class="toast-container"></div>
+
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal-overlay" hidden>
+
+        <div class="modal-box">
+
+            <div class="modal-icon">!</div>
+
+            <h3 id="confirmTitle">Konfirmasi</h3>
+
+            <p id="confirmMessage">
+                Apakah kamu yakin ingin melanjutkan?
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="cancelConfirmButton"
+                    class="secondary-button"
+                >
+                    Batal
+                </button>
+
+                <button
+                    type="button"
+                    id="acceptConfirmButton"
+                    class="danger-button"
+                >
+                    Ya, Lanjutkan
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 FlipPlay. All rights reserved.</p>
+        <span>Discover. Watch. Enjoy.</span>
+    </footer>
+
+
+    <!-- JavaScript -->
     <script type="module" src="js/app.js"></script>
 
 </body>
