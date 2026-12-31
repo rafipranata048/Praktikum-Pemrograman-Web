@@ -10,20 +10,32 @@
 </head>
 <body>
 
-    <!-- Navbar -->
-    <header class="navbar">
-        <a href="index.html" class="brand">
-            <span class="brand-icon">F</span>
-            <span>Flip<span class="brand-accent">Play</span></span>
-        </a>
+<header class="navbar">
+    <a href="index.html" class="brand">
+        <span class="brand-icon">F</span>
+        <span>Flip<span class="brand-accent">Play</span></span>
+    </a>
 
-        <nav class="navbar-menu">
-            <a href="#home" class="nav-link active">Home</a>
-            <a href="#mediaSection" class="nav-link">Explore</a>
-            <span id="userName" class="user-name">Pengguna</span>
-            <a href="#" id="logoutButton" class="logout-button">Logout</a>
-        </nav>
-    </header>
+    <button
+        type="button"
+        class="burger-menu"
+        id="burgerMenu"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="navbarMenu"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav class="navbar-menu" id="navbarMenu">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#mediaSection" class="nav-link">Explore</a>
+        <span id="userName" class="user-name">Pengguna</span>
+        <a href="#" id="logoutButton" class="logout-button">Logout</a>
+    </nav>
+</header>
 
 
     <main class="home-container" id="home">

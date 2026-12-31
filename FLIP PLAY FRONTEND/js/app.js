@@ -1,18 +1,13 @@
 
 import { apiFetch } from "./api.js";
 
-// =============================
-// ELEMENT
-// =============================
+
 
 const userName = document.getElementById("userName");
 const creatorSection = document.getElementById("creatorSection");
 const logoutButton = document.getElementById("logoutButton");
 const editModal = document.getElementById("editModal");
 
-// =============================
-// VALIDATION HELPER
-// =============================
 
 function clearValidationErrors(fields) {
     fields.forEach(({ inputId, errorId }) => {
@@ -51,6 +46,7 @@ function showValidationErrors(errors, fields) {
 }
 
 const addFields = [
+    
     {
         name: "title",
         inputId: "title",
@@ -96,9 +92,6 @@ const editFields = [
     }
 ];
 
-// =============================
-// TOAST NOTIFICATION
-// =============================
 
 const toastContainer = document.getElementById("toastContainer");
 
@@ -164,10 +157,6 @@ confirmModal.addEventListener("click", (event) => {
     }
 });
 
-// =============================
-// AUTHENTICATION
-// =============================
-
 const token = localStorage.getItem("flipplay_token");
 
 if (!token) {
@@ -178,7 +167,7 @@ if (!token) {
 async function loadUser() {
     const token = localStorage.getItem("flipplay_token");
 
-    // Periksa token sebelum meminta data pengguna
+
     if (!token) {
         localStorage.removeItem("flipplay_role");
         localStorage.removeItem("flipplay_user");
@@ -222,10 +211,6 @@ async function loadUser() {
 }
 
 
-// =============================
-// LOGOUT
-// =============================
-
 logoutButton.addEventListener("click", (event) => {
     event.preventDefault();
 
@@ -252,16 +237,10 @@ logoutButton.addEventListener("click", (event) => {
     );
 });
 
-// =============================
-// LOAD USER
-// =============================
+
 
 loadUser();
 
-
-// =============================
-// LOAD MEDIA
-// =============================
 
 const mediaList = document.getElementById("mediaList");
 
@@ -332,10 +311,6 @@ async function loadMedia() {
 
 loadMedia();
 
-// =============================
-// ADD MEDIA
-// =============================
-
 const mediaForm = document.getElementById("mediaForm");
 
 if (mediaForm) {
@@ -401,9 +376,6 @@ if (mediaForm) {
     });
 }
 
-// =============================
-// OPEN EDIT FORM
-// =============================
 
 function openEditForm(item) {
     const editForm = document.getElementById("editMediaForm");
@@ -422,9 +394,6 @@ function openEditForm(item) {
     editModal.hidden = false;
 }
 
-// =============================
-// EDIT MEDIA
-// =============================
 
 const editMediaForm = document.getElementById("editMediaForm");
 
@@ -462,7 +431,7 @@ if (editMediaForm) {
             formData.append("thumbnail", thumbnail);
         }
 
-        // Laravel method spoofing
+        
         formData.append("_method", "PUT");
 
         button.disabled = true;
@@ -499,9 +468,6 @@ if (editMediaForm) {
     });
 }
 
-// =============================
-// CANCEL EDIT
-// =============================
 
 document.getElementById("cancelEditButton")
     ?.addEventListener("click", () => {
@@ -514,9 +480,6 @@ document.getElementById("cancelEditButton")
         editModal.hidden = true;
     });
 
-// =============================
-// CLOSE EDIT MODAL
-// =============================
 
 editModal.addEventListener("click", (event) => {
     if (event.target === editModal) {
@@ -530,9 +493,7 @@ editModal.addEventListener("click", (event) => {
     }
 });
 
-// =============================
-// DELETE MEDIA
-// =============================
+
 
 async function deleteMedia(id) {
     showConfirm(
@@ -557,3 +518,14 @@ async function deleteMedia(id) {
         }
     );
 }
+
+// Burger Menu
+const burgerMenu = document.getElementById("burgerMenu");
+const navbarMenu = document.getElementById("navbarMenu");
+
+burgerMenu.addEventListener("click", () => {
+    const isOpen = navbarMenu.classList.toggle("show");
+
+    burgerMenu.classList.toggle("active", isOpen);
+    burgerMenu.setAttribute("aria-expanded", isOpen);
+});
