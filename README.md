@@ -1,59 +1,190 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# FlipPlay
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 1. Deskripsi Proyek
 
-## About Laravel
+**FlipPlay** merupakan aplikasi pengelolaan dan penayangan konten media yang dikembangkan sebagai proyek praktikum Pemrograman Web. Aplikasi ini mengintegrasikan frontend dengan backend berbasis Laravel melalui REST API.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+FlipPlay menyediakan fitur autentikasi pengguna, pengelolaan konten, serta pengunggahan gambar sampul. Aplikasi juga menerapkan pembagian hak akses berdasarkan peran pengguna sehingga fitur tertentu hanya dapat digunakan oleh pengguna dengan hak akses yang sesuai.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 2. Instalasi, Konfigurasi, dan Cara Menjalankan
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### A. Persyaratan
 
-## Learning Laravel
+Pastikan perangkat telah memiliki:
+- PHP dan Composer.
+- MySQL.
+- Node.js dan npm (jika diperlukan oleh frontend).
+- Web browser.
+- Git.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### B. Instalasi Proyek
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. Clone repository FlipPlay:
 
-## Laravel Sponsors
+   ```bash
+   git clone [URL_REPOSITORY]
+   ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+2. Masuk ke direktori proyek:
 
-### Premium Partners
+   ```bash
+   cd FlipPlay
+   ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+3. Instal dependensi backend:
 
-## Contributing
+   ```bash
+   composer install
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4. Buat file konfigurasi environment:
 
-## Code of Conduct
+   ```bash
+   cp .env.example .env
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   Pada Windows PowerShell, perintahnya:
 
-## Security Vulnerabilities
+   ```powershell
+   Copy-Item .env.example .env
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### C. Konfigurasi
 
-## License
+1. Buka file `.env`.
+2. Sesuaikan konfigurasi database dengan database lokal:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=nama_database
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+3. Generate application key:
+
+   ```bash
+   php artisan key:generate
+   ```
+
+4. Jalankan migrasi database:
+
+   ```bash
+   php artisan migrate
+   ```
+
+5. Jika proyek menggunakan penyimpanan file Laravel, jalankan:
+
+   ```bash
+   php artisan storage:link
+   ```
+
+### D. Menjalankan Proyek
+
+1. Jalankan backend Laravel:
+
+   ```bash
+   php artisan serve
+   ```
+
+2. Jalankan frontend sesuai konfigurasi proyek yang digunakan.
+3. Buka frontend melalui browser.
+4. Pastikan backend dan frontend sudah terhubung sehingga permintaan data melalui REST API dapat berjalan.
+
+## 3. Fitur dan Cara Penggunaan
+
+### A. Registrasi dan Login
+
+**Deskripsi:**  
+Fitur autentikasi digunakan untuk membuat akun dan masuk ke dalam aplikasi.
+
+**Cara penggunaan:**
+1. Buka halaman registrasi.
+2. Masukkan informasi akun yang diminta.
+3. Kirim formulir registrasi.
+4. Setelah akun berhasil dibuat, masuk melalui halaman login.
+5. Masukkan kredensial akun untuk memperoleh akses ke aplikasi.
+
+### B. Hak Akses Berdasarkan Role
+
+**Deskripsi:**  
+Aplikasi membedakan hak akses pengguna berdasarkan role, yaitu user dan creator.
+
+**Cara penggunaan:**
+1. Login menggunakan akun yang telah terdaftar.
+2. Sistem memeriksa role akun.
+3. Pengguna dengan role user hanya dapat mengakses fitur yang diizinkan untuk user.
+4. Pengguna dengan role creator dapat mengakses fitur pengelolaan konten melalui Creator Studio.
+
+### C. Creator Studio
+
+**Deskripsi:**  
+Creator Studio merupakan halaman untuk mengelola konten yang tersedia di aplikasi.
+
+**Cara penggunaan:**
+1. Login menggunakan akun creator.
+2. Buka halaman Creator Studio.
+3. Gunakan fitur pengelolaan konten yang tersedia.
+
+### D. Menambahkan Konten
+
+**Deskripsi:**  
+Fitur ini digunakan creator untuk menambahkan konten baru.
+
+**Cara penggunaan:**
+1. Buka Creator Studio.
+2. Pilih fitur tambah konten.
+3. Isi informasi konten sesuai formulir.
+4. Kirim formulir untuk menyimpan konten.
+5. Sistem akan mengirim data ke backend melalui REST API.
+
+### E. Mengunggah Cover Konten
+
+**Deskripsi:**  
+Fitur upload digunakan untuk menambahkan gambar sampul pada konten.
+
+**Cara penggunaan:**
+1. Buka formulir tambah atau ubah konten.
+2. Pilih gambar sampul dari perangkat.
+3. Kirim formulir.
+4. Sistem mengunggah file ke backend.
+5. Gambar yang berhasil diunggah ditampilkan sebagai cover konten.
+
+### F. Mengubah Konten
+
+**Deskripsi:**  
+Fitur ini digunakan untuk memperbarui informasi konten yang sudah tersimpan.
+
+**Cara penggunaan:**
+1. Buka Creator Studio.
+2. Pilih konten yang ingin diubah.
+3. Perbarui informasi yang diperlukan.
+4. Simpan perubahan.
+
+### G. Menghapus Konten
+
+**Deskripsi:**  
+Fitur ini digunakan untuk menghapus konten yang sudah tidak diperlukan.
+
+**Cara penggunaan:**
+1. Buka Creator Studio.
+2. Pilih konten yang ingin dihapus.
+3. Gunakan tombol hapus.
+4. Konfirmasi penghapusan jika tersedia.
+
+### H. Validasi dan Penanganan Error
+
+**Deskripsi:**  
+Sistem melakukan validasi terhadap data yang dikirimkan dan memberikan respons ketika terjadi kesalahan.
+
+**Cara penggunaan:**
+1. Masukkan data pada formulir.
+2. Kirim formulir.
+3. Jika data tidak sesuai ketentuan, sistem menampilkan pesan kesalahan.
+4. Perbaiki data berdasarkan pesan yang ditampilkan, kemudian kirim kembali.
+
+---
+
+**Catatan:** Sesuaikan nama fitur, tampilan, dan langkah penggunaan dengan implementasi akhir aplikasi FlipPlay. Hapus fitur yang belum diimplementasikan agar isi README sesuai dengan kondisi proyek sebenarnya.
